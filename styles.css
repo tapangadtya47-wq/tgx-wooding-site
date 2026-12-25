@@ -149,7 +149,7 @@ footer { background: #22261f; color: white; padding: 38px 0; }
 .brand-light .brand-mark { border-color: white; }
 .brand-light .brand-name { color: white; }
 .footer-grid > p { font-family: "Playfair Display", serif; font-size: 14px; color: #bbbfb2; }
-.footer-links { display: flex; gap: 22px; font-size: 12px; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 22px; font-size: 12px; }
 .copyright { justify-self: end; font-family: "DM Sans", sans-serif !important; font-size: 11px !important; }
 
 @media (max-width: 900px) {

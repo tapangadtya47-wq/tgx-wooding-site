@@ -282,12 +282,10 @@ async function loadStore() {
   return settings;
 }
 
-if (["127.0.0.1", "localhost"].includes(window.location.hostname)) {
-  const managerLink = document.createElement("a");
-  managerLink.href = new URL("admin.html", siteBaseUrl).href;
-  managerLink.textContent = "TGX DEPARTMENT";
-  document.querySelector(".footer-links").append(managerLink);
-}
+const managerLink = document.createElement("a");
+managerLink.href = new URL("admin.html", siteBaseUrl).href;
+managerLink.textContent = "TGX DEPARTMENT";
+document.querySelector(".footer-links").append(managerLink);
 
 document.getElementById("contact-form").addEventListener("submit", (event) => {
   event.preventDefault();
