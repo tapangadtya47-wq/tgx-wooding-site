@@ -1,0 +1,74 @@
+[
+  {
+    "id": "glass-door-cabinet",
+    "name": "Glass-Door Cabinet",
+    "category": "Storage",
+    "image": "assets/product-01-cutout.png",
+    "material": "",
+    "widthMm": "",
+    "depthMm": "",
+    "heightMm": "",
+    "price": "",
+    "description": ""
+  },
+  {
+    "id": "mirror-tv-unit",
+    "name": "Mirror TV Unit",
+    "category": "Living",
+    "image": "assets/product-02-cutout.png",
+    "material": "",
+    "widthMm": "",
+    "depthMm": "",
+    "heightMm": "",
+    "price": "",
+    "description": ""
+  },
+  {
+    "id": "floral-carved-bed",
+    "name": "Floral Carved Bed",
+    "category": "Bedroom",
+    "image": "assets/product-03-cutout.png",
+    "material": "",
+    "widthMm": "",
+    "depthMm": "",
+    "heightMm": "",
+    "price": "",
+    "description": ""
+  },
+  {
+    "id": "mirror-dressing-unit",
+    "name": "Mirror Dressing Unit",
+    "category": "Bedroom",
+    "image": "assets/product-05-cutout.png",
+    "material": "",
+    "widthMm": "",
+    "depthMm": "",
+    "heightMm": "",
+    "price": "",
+    "description": ""
+  },
+  {
+    "id": "classic-carved-bed",
+    "name": "Classic Carved Bed",
+    "category": "Bedroom",
+    "image": "assets/product-04-cutout.png",
+    "material": "",
+    "widthMm": "",
+    "depthMm": "",
+    "heightMm": "",
+    "price": "",
+    "description": ""
+  },
+  {
+    "id": "custom-bed-frame",
+    "name": "Custom Bed Frame",
+    "category": "Bedroom",
+    "image": "assets/product-06-cutout.png",
+    "material": "",
+    "widthMm": "",
+    "depthMm": "",
+    "heightMm": "",
+    "price": "",
+    "description": ""
+  }
+]

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>TGX DEPARTMENT | TGX Wooding</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="admin.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="supabase-client.js"></script>
+    <script src="admin.js" defer></script>
+  </head>
+  <body class="admin-page">
+    <header class="admin-header">
+      <a class="brand" href="./">
+        <span class="brand-mark">TGX</span>
+        <span class="brand-name">WOODING</span>
+      </a>
+      <a class="text-link" href="./">View public website <span>↗</span></a>
+    </header>
+
+    <main class="admin-container">
+      <section class="admin-intro">
+        <p class="eyebrow">Owner access only</p>
+        <h1>TGX <em>DEPARTMENT</em></h1>
+        <p>Manage products, homepage content, and the contact details customers use to reach you.</p>
+      </section>
+
+      <section class="admin-panel access-panel" id="setup-panel" hidden>
+        <p class="eyebrow">Setup required</p>
+        <h2>Connect the secure workspace</h2>
+        <p id="setup-message">
+          Add the Supabase project URL and public anon key to supabase-config.js, then create the database using supabase/schema.sql.
+        </p>
+      </section>
+
+      <section class="admin-panel access-panel" id="login-panel" hidden>
+        <p class="eyebrow">Private Google sign-in</p>
+        <h2>Sign in to TGX DEPARTMENT</h2>
+        <p>Only the Google account approved in the private database can manage this site.</p>
+        <button class="button button-dark" id="google-sign-in" type="button">Continue with Google <span>→</span></button>
+        <p class="form-message" id="login-message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="admin-panel access-panel" id="denied-panel" hidden>
+        <p class="eyebrow">Owner access only</p>
+        <h2>That Google account is not authorized</h2>
+        <p id="denied-message">This account can view the public catalog but cannot manage it.</p>
+        <button class="button button-quiet" id="denied-sign-out" type="button">Sign out</button>
+      </section>
+
+      <section id="dashboard" hidden>
+        <div class="dashboard-bar">
+          <div>
+            <p class="eyebrow">Signed in as owner</p>
+            <p id="signed-in-email" class="signed-in-email"></p>
+          </div>
+          <button class="button button-quiet" id="sign-out" type="button">Sign out</button>
+        </div>
+
+        <div class="admin-notice">
+          Public pages are read-only. Product and contact changes are checked by Supabase Row Level Security; never put a service-role key in this website.
+        </div>
+
+        <div class="admin-tabs" role="tablist" aria-label="Management sections">
+          <button class="admin-tab active" id="products-tab" type="button" role="tab" aria-selected="true" aria-controls="products-panel">Products</button>
+          <button class="admin-tab" id="settings-tab" type="button" role="tab" aria-selected="false" aria-controls="settings-panel">Edit Home & Contacts</button>
+        </div>
+
+        <section class="admin-layout" id="products-panel" role="tabpanel" aria-labelledby="products-tab">
+          <section class="admin-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Product details</p>
+                <h2 id="form-heading">Add a product</h2>
+              </div>
+            </div>
+
+            <form id="product-form">
+              <div class="form-grid">
+                <label class="field field-wide">
+                  Product name
+                  <input name="name" type="text" maxlength="100" placeholder="e.g. Hand-carved bed" required />
+                </label>
+                <label class="field">
+                  Category
+                  <input name="category" type="text" list="category-options" maxlength="50" placeholder="Bedroom" required />
+                  <datalist id="category-options"></datalist>
+                </label>
+                <label class="field">
+                  Material
+                  <input name="material" type="text" maxlength="80" placeholder="e.g. Sheesham wood" />
+                </label>
+                <label class="field">
+                  Width (mm)
+                  <input name="widthMm" type="number" min="0" max="10000" step="1" placeholder="Optional" />
+                </label>
+                <label class="field">
+                  Depth (mm)
+                  <input name="depthMm" type="number" min="0" max="10000" step="1" placeholder="Optional" />
+                </label>
+                <label class="field">
+                  Height (mm)
+                  <input name="heightMm" type="number" min="0" max="10000" step="1" placeholder="Optional" />
+                </label>
+                <label class="field">
+                  Price (INR)
+                  <input name="price" type="number" min="0" max="100000000" step="1" placeholder="Optional" />
+                </label>
+                <label class="field">
+                  Display order
+                  <input name="sortOrder" type="number" min="0" max="10000" step="1" placeholder="Automatic" />
+                </label>
+                <label class="field field-wide">
+                  Product photo (JPG, PNG, WebP; up to 10 MB)
+                  <input id="product-image" name="productImage" type="file" accept="image/jpeg,image/png,image/webp" required />
+                </label>
+                <div class="image-preview-wrap field-wide" id="image-preview-wrap" hidden>
+                  <img id="image-preview" alt="Selected product preview" />
+                </div>
+                <label class="field field-wide">
+                  Short description
+                  <textarea name="description" rows="3" maxlength="500" placeholder="Optional product details"></textarea>
+                </label>
+              </div>
+
+              <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+              <div class="form-actions">
+                <button class="button button-dark" id="save-button" type="submit">Add Product <span>→</span></button>
+                <button class="button button-quiet" id="cancel-edit" type="button" hidden>Cancel edit</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="admin-panel collection-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Saved products</p>
+                <h2>Collection <span id="product-count"></span></h2>
+              </div>
+            </div>
+            <p class="form-message" id="list-message" role="status" aria-live="polite"></p>
+            <div class="admin-product-list" id="admin-product-list"></div>
+          </section>
+        </section>
+
+        <section class="admin-panel settings-panel" id="settings-panel" role="tabpanel" aria-labelledby="settings-tab" hidden>
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Public website</p>
+              <h2>Homepage & contacts</h2>
+              <p class="settings-help">These details appear on your public site. Add your phone, WhatsApp, email, Instagram, and address below.</p>
+            </div>
+          </div>
+          <form id="site-settings-form">
+            <div class="form-grid">
+              <label class="field field-wide">
+                Business name
+                <input name="businessName" type="text" maxlength="80" required />
+              </label>
+              <label class="field field-wide">
+                Homepage heading
+                <input name="heroHeading" type="text" maxlength="120" required />
+              </label>
+              <label class="field field-wide">
+                Homepage description
+                <textarea name="heroSubtitle" rows="3" maxlength="300"></textarea>
+              </label>
+              <label class="field">
+                Phone number
+                <input name="contactPhone" type="tel" maxlength="30" placeholder="+91 ..." />
+              </label>
+              <label class="field">
+                WhatsApp number (with country code)
+                <input name="contactWhatsapp" type="tel" maxlength="30" placeholder="91..." />
+              </label>
+              <label class="field">
+                Business email
+                <input name="contactEmail" type="email" maxlength="120" placeholder="Optional" />
+              </label>
+              <label class="field">
+                Instagram profile URL
+                <input name="instagramUrl" type="url" maxlength="300" placeholder="https://instagram.com/..." />
+              </label>
+              <label class="field field-wide">
+                Business address
+                <textarea name="contactAddress" rows="2" maxlength="300" placeholder="Optional"></textarea>
+              </label>
+              <label class="field field-wide">
+                Homepage showroom photo (JPG, PNG, WebP; up to 10 MB)
+                <input id="hero-image" name="heroImage" type="file" accept="image/jpeg,image/png,image/webp" />
+              </label>
+              <div class="image-preview-wrap field-wide" id="hero-preview-wrap" hidden>
+                <img id="hero-preview" alt="Homepage photo preview" />
+              </div>
+            </div>
+            <p class="form-message" id="settings-message" role="status" aria-live="polite"></p>
+            <button class="button button-dark" id="save-settings" type="submit">Save website settings <span>→</span></button>
+          </form>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>
